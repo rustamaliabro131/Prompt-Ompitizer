@@ -1,0 +1,6 @@
+{
+  "name": "Prompt Optimizer",
+  "description": "Transform your normal prompts into workspace-ready prompts using advanced optimization frameworks.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["AI Prompt Optimization", "Google Authentication", "Voice Input", "PWA Support"]
+}

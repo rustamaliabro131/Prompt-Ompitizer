@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "OptimizationHistory": {
+      "title": "Optimization History",
+      "description": "Records of user optimized prompts with versioning support",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "threadId": { "type": "string", "description": "ID of the root prompt in this version chain" },
+        "version": { "type": "number", "description": "Incremental version count" },
+        "rawInput": { "type": "string" },
+        "optimizedOutput": { "type": "string" },
+        "tone": { "type": "string" },
+        "framework": { "type": "string" },
+        "isShared": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "rawInput", "optimizedOutput", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Customizable user metadata",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "role": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UserFeedback": {
+      "title": "User Feedback",
+      "description": "User submitted feedback about the tool",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "recipientEmail": { "type": "string", "description": "Developer email for notification tracking" },
+        "rating": { "type": "number" },
+        "category": { "type": "string", "enum": ["Bug Report", "Feature Request", "General Feedback", "Other"] },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/history/{historyId}": {
+      "schema": "OptimizationHistory",
+      "description": "User prompt optimization history"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User specific custom profile data"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "UserFeedback",
+      "description": "User submitted feedback"
+    }
+  }
+}

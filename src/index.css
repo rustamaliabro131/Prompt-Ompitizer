@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand-bg: #0a0a0c;
+  --color-brand-surface: #0f1117;
+  --color-brand-card: #151820;
+  --color-brand-border: rgba(255, 255, 255, 0.06);
+  --color-brand-accent: #6366f1;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-slate-300 antialiased selection:bg-indigo-500/30;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .architect-card {
+    @apply bg-brand-card rounded-2xl border border-brand-border shadow-2xl relative overflow-hidden transition-all duration-300;
+  }
+
+  .architect-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none;
+  }
+
+  .input-glow {
+    @apply focus:ring-1 focus:ring-brand-accent/40 focus:border-brand-accent/50 transition-all duration-300 outline-none;
+  }
+
+  .scrollbar-custom {
+    @apply overflow-auto;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    @apply w-1;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full hover:bg-slate-700;
+  }
+
+  .grid-bg {
+    background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
